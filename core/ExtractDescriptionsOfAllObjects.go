@@ -2,7 +2,6 @@ package core
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/TheManticoreProject/Manticore/logger"
 	"github.com/TheManticoreProject/Manticore/network/ldap"
@@ -23,19 +22,7 @@ func ExtractDescriptionsOfAllObjects(ldapSession *ldap.Session, wordlist *Wordli
 
 	candidates := make([]string, 0)
 	for _, entry := range ldapResults {
-		// Process description
-		descriptions := entry.GetEqualFoldAttributeValues("description")
-		if len(descriptions) > 0 {
-			// If description is a slice
-			words := strings.Split(strings.Join(descriptions, " "), " ")
-			candidates = append(candidates, words...)
-		} else {
-			// If description is a single string
-			for _, description := range descriptions {
-				words := strings.Split(description, " ")
-				candidates = append(candidates, words...)
-			}
-		}
+		candidates = append(candidates, wordsFromAttributeValues(entry.GetEqualFoldAttributeValues("description"))...)
 	}
 
 	nwords := wordlist.AddUniqueWords(candidates)

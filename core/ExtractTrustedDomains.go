@@ -2,7 +2,6 @@ package core
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/TheManticoreProject/Manticore/logger"
 	"github.com/TheManticoreProject/Manticore/network/ldap"
@@ -23,33 +22,8 @@ func ExtractTrustedDomains(ldapSession *ldap.Session, wordlist *Wordlist) {
 
 	candidates := make([]string, 0)
 	for _, entry := range ldapResults {
-		// Process description
-		if len(entry.GetEqualFoldAttributeValues("description")) > 0 {
-			// If description is a slice
-			words := strings.Split(strings.Join(entry.GetEqualFoldAttributeValues("description"), " "), " ")
-			candidates = append(candidates, words...)
-		} else {
-			// If description is a single string
-			words := strings.Split(entry.GetEqualFoldAttributeValues("description")[0], " ")
-			candidates = append(candidates, words...)
-		}
-
-		// Process name
-		if len(entry.GetEqualFoldAttributeValues("name")) > 0 {
-			// If name is a slice
-			names := make([]string, 0)
-			for _, name := range entry.GetEqualFoldAttributeValues("name") {
-				if len(name) > 0 {
-					names = append(names, name)
-				}
-			}
-			words := strings.Split(strings.Join(names, " "), " ")
-			candidates = append(candidates, words...)
-		} else {
-			// If name is a single string
-			words := strings.Split(entry.GetEqualFoldAttributeValues("name")[0], " ")
-			candidates = append(candidates, words...)
-		}
+		candidates = append(candidates, wordsFromAttributeValues(entry.GetEqualFoldAttributeValues("description"))...)
+		candidates = append(candidates, wordsFromAttributeValues(entry.GetEqualFoldAttributeValues("name"))...)
 	}
 
 	nwords := wordlist.AddUniqueWords(candidates)
