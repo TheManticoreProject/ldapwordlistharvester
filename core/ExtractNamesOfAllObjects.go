@@ -2,7 +2,6 @@ package core
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/TheManticoreProject/Manticore/logger"
 	"github.com/TheManticoreProject/Manticore/network/ldap"
@@ -23,11 +22,7 @@ func ExtractNamesOfAllObjects(ldapSession *ldap.Session, wordlist *Wordlist) {
 
 	candidates := make([]string, 0)
 	for _, entry := range ldapResults {
-		for _, name := range entry.GetEqualFoldAttributeValues("name") {
-			if name != "" {
-				candidates = append(candidates, strings.Split(name, " ")...)
-			}
-		}
+		candidates = append(candidates, wordsFromAttributeValues(entry.GetEqualFoldAttributeValues("name"))...)
 	}
 
 	nwords := wordlist.AddUniqueWords(candidates)
