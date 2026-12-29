@@ -11,7 +11,7 @@ import (
 // ExtractServicePrincipalNames extracts the service principal names from the LDAP server.
 // It uses the ldap.Session to query the LDAP server and get the service principal names.
 // It then adds the service principal names to the wordlist.
-func ExtractServicePrincipalNames(ldapSession ldap.Session, wordlist *Wordlist) {
+func ExtractServicePrincipalNames(ldapSession *ldap.Session, wordlist *Wordlist) {
 	logger.Info("Extracting service principal names from LDAP...")
 
 	query := "(objectClass=*)"

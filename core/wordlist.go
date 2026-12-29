@@ -97,7 +97,9 @@ func (w *Wordlist) Write() error {
 			return fmt.Errorf("failed to write to wordlist: %v", err)
 		}
 	}
-	writer.Flush()
+	if err := writer.Flush(); err != nil {
+		return fmt.Errorf("failed to flush wordlist: %w", err)
+	}
 	logger.Info(fmt.Sprintf("Wordlist written to: %s (%d words)", w.Path, len(w.Wordlist)))
 
 	return nil

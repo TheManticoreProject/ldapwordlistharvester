@@ -11,7 +11,7 @@ import (
 // ExtractDescriptionsOfAllObjects extracts the descriptions of all objects from the LDAP server.
 // It uses the ldap.Session to query the LDAP server and get the descriptions of all objects.
 // It then adds the descriptions to the wordlist.
-func ExtractDescriptionsOfAllObjects(ldapSession ldap.Session, wordlist *Wordlist) {
+func ExtractDescriptionsOfAllObjects(ldapSession *ldap.Session, wordlist *Wordlist) {
 	logger.Info("Extracting descriptions of all objects from LDAP...")
 
 	query := "(objectClass=*)"

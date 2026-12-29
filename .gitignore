@@ -1,0 +1,20 @@
+# Go build and test outputs
+/manticore-ldapwordlistharvester
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/bin/
+/build/
+/release/
+go.work
+go.work.sum
+
+# Local settings and working files
+.env
+/wordlist.txt
+/.private/
+/.claude/

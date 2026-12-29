@@ -11,7 +11,7 @@ import (
 // ExtractNamesOfAllObjects extracts the names of all objects from the LDAP server.
 // It uses the ldap.Session to query the LDAP server and get the names of all objects.
 // It then adds the names to the wordlist.
-func ExtractNamesOfAllObjects(ldapSession ldap.Session, wordlist *Wordlist) {
+func ExtractNamesOfAllObjects(ldapSession *ldap.Session, wordlist *Wordlist) {
 	logger.Info("Extracting names of all objects from LDAP...")
 
 	query := "(objectClass=*)"
@@ -23,20 +23,10 @@ func ExtractNamesOfAllObjects(ldapSession ldap.Session, wordlist *Wordlist) {
 
 	candidates := make([]string, 0)
 	for _, entry := range ldapResults {
-		// Process name
-		if len(entry.GetEqualFoldAttributeValues("name")) > 0 { // If name is a slice
-			names := make([]string, 0)
-			for _, name := range entry.GetEqualFoldAttributeValues("name") {
-				if len(name) > 0 {
-					names = append(names, name)
-				}
+		for _, name := range entry.GetEqualFoldAttributeValues("name") {
+			if name != "" {
+				candidates = append(candidates, strings.Split(name, " ")...)
 			}
-			words := strings.Split(strings.Join(names, " "), " ")
-			candidates = append(candidates, words...)
-		} else {
-			// If name is a single string
-			words := strings.Split(entry.GetEqualFoldAttributeValues("name")[0], " ")
-			candidates = append(candidates, words...)
 		}
 	}
 
